@@ -1,33 +1,68 @@
 # Quick Reference Guide
 
-## 🚀 Deployment Options
+Quick lookup for common commands across all three deployment methods.
 
-### Local Development (No Docker)
+## 🏃 Local Development
+
 ```bash
-# Terminal 1 - Backend
-cd api
-./start.sh
+# Backend startup
+cd api && ./start.sh
 
-# Terminal 2 - Frontend  
-cd Frontend
-npm run dev
+# Frontend startup (new terminal)
+cd Frontend && npm run dev
+
+# Backend manual startup
+source api/venv/bin/activate && python api/main.py
+
+# Stop services
+Ctrl+C
 ```
-Access: http://localhost:3000
+
+**Access:** http://localhost:5173 (Frontend) | http://localhost:8000 (API)
 
 ---
 
-### Docker Compose
+## 🐳 Docker Compose
+
 ```bash
+# Start all services
 docker-compose up --build
+
+# Start in background
+docker-compose up -d
+
+# Stop all services
+docker-compose down
+
+# Stop and remove volumes
+docker-compose down -v
+
+# View logs
+docker-compose logs -f
+
+# View specific service logs
+docker-compose logs -f backend
+
+# Rebuild specific service
+docker-compose build frontend
 ```
-Access: http://localhost:3000
+
+**Access:** http://localhost:3000
 
 ---
 
-### Kubernetes (Minikube)
+## ☸️ Kubernetes / Minikube
+
+### Startup
 ```bash
-minikube start --cpus=4 --memory=4096
+# Start minikube
+minikube start --driver=docker --cpus=2 --memory=4096
+
+# Build images
 ./build-images.sh
+
+# Deploy to Kubernetes
+./deploy-k8s.sh
 ./deploy-k8s.sh
 minikube service frontend-service -n user-management
 ```

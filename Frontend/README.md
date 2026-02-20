@@ -1,43 +1,60 @@
-# User Management Frontend
+# React Frontend
 
-React frontend for the User Management CRUD application.
+React application with Vite build tool for the User Management interface.
 
-## Setup
+## Quick Start
 
-1. Install dependencies:
 ```bash
 npm install
-```
-
-2. Make sure the backend API is running on `http://localhost:8000`
-
-3. Start the development server:
-```bash
 npm run dev
 ```
 
-The application will open in your browser at `http://localhost:3000`
+Server runs on http://localhost:5173
+
+**Full setup guide:** [LOCAL_DEVELOPMENT.md](../LOCAL_DEVELOPMENT.md#3-frontend-setup)
 
 ## Features
 
-- View all users in a table
-- Add new users
-- Update existing users by clicking on a row
-- Delete users
-- Real-time updates without page reload
-- Form validation
-- Error handling
+- Create, read, update, and delete users
+- Real-time API integration
+- Responsive UI with dynamic form handling
+- Error handling and feedback
 
-## Build for Production
+## Build & Deployment
 
 ```bash
+# Development
+npm run dev
+
+# Production build
 npm run build
-```
 
-The build output will be in the `dist/` directory.
-
-## Preview Production Build
-
-```bash
+# Preview build
 npm run preview
 ```
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `src/App.jsx` | Main React component with CRUD logic |
+| `src/App.css` | Application styling |
+| `vite.config.js` | Vite configuration |
+| `Dockerfile` | Multi-stage build: Node → Nginx |
+| `nginx.conf` | Nginx configuration for SPA routing |
+
+## API Configuration
+
+The frontend communicates with the backend API via environment variable `VITE_API_URL`. Set during build:
+
+- Local Dev: `http://localhost:8000`
+- Docker: `http://backend-service:8000`
+- Kubernetes: `http://localhost:8000` (via port-forward)
+
+## Deployment Options
+
+- **Local:** [LOCAL_DEVELOPMENT.md](../LOCAL_DEVELOPMENT.md)
+- **Docker:** [DOCKER.md](../DOCKER.md)
+- **Kubernetes:** [KUBERNETES.md](../KUBERNETES.md)
+
+See [README.md](../README.md) for project overview.
